@@ -3,6 +3,42 @@
 Created on Mon Nov 30 10:06:50 2026
 Base de dados original (421 MB): https://drive.google.com/file/d/1nIRC-N_KJWA524a-nZ39-pjwrifb7y5W/view?usp=drive_link
 @author: leomar Desafio 0.2
+
+
+# Análise Exploratória de Dados Atmosféricos (2014)
+
+**Base de dados original (421 MB):** https://drive.google.com/file/d/1nIRC-N_KJWA524a-nZ39-pjwrlfb7y5W/view?usp=drive_link
+
+---
+
+## Integrantes
+Leomar Natividade Mendes Junior, João Vitor Costa Santos, Lucas Reis Viana
+
+---
+
+##  Perguntas da Análise
+1. **Qual é o comportamento vertical e sazonal da componente meridional do vento ($v$) ao longo dos 12 meses de 2014 nos diferentes níveis de pressão?**
+Com base no gráfico de perfil vertical sazonal de 2014, observa-se uma forte oposição entre as estações extremas na alta atmosfera (entre 10 hPa e 1 hPa): enquanto o Verão atinge os maiores valores positivos de velocidade meridional, em 1 hPa, o Inverno sofre uma intensa inversão para valores negativos, alcançando cerca de -1,5 m/s próximo a 2 hPa. Nesse mesmo intervalo superior, o Outono mantém um comportamento estável próximo da neutralidade  e a Primavera realiza uma transição de valores negativos para positivos . Na média atmosfera, próximo a 100 hPa, ocorre um cruzamento sazonal nítido em que o Inverno registra um pico positivo d e o Verão apresenta um pico negativo. Já nas camadas mais baixas, próximas a 1000 hPa, o Inverno e a Primavera voltam a predominar com componentes positivas , ao passo que o Verão e o Outono permanecem com valores negativos.
+   
+3. **Existem diferenças estatisticamente significativas nos padrões de circulação meridional entre os diferentes regimes/períodos analisados?**
+Os resultados do teste de hipótese pareado demonstram que não há diferença estatisticamente significativa entre os dois níveis analisados. Ao comparar os 12 meses de 2014, a média registrada em 850 hPa foi de -0,178 m/s e em 500 hPa foi de -0,208, resultando em uma diferença média de apenas 0,030 m/s. Como os dados atenderam ao pressuposto de normalidade no teste de Shapiro-Wilk (p = 0,6033), aplicou-se o teste t pareado (t = 0,3397$; $p = 0,7405), cujo resultado foi corroborado pelo teste não paramétrico de Wilcoxon (p = 0,6221). Dado que ambos os valores de p superam amplamente o nível de significância de 0,05, confirma-se que a variação média anual entre 850 hPa e 500 hPa não é estatisticamente relevante.
+   
+5. **Como a distribuição espacial do vento meridional se comporta geograficamente nas projeções analisadas?**
+
+A análise da distribuição sazonal em 850 hPa evidencia comportamentos bem definidos para cada estação do ano. O Inverno destaca-se como a única estação totalmente positiva nesse nível, apresentando mediana em torno de +0,09 m/s e amplitude entre +0,02 m/s e +0,23 m/s. Em contraste, o Verão concentra os valores mais negativos e afastados da linha neutra, com mediana próxima de -0,48 m/s e variação entre -0,60 m/s e -0,33 m/s. O Outono também permanece inteiramente no campo negativo, porém de forma mais concentrada e próxima de zero, com mediana de aproximadamente -0,21 m/s. Por fim, a Primavera exibe a maior dispersão entre todas as estações, cruzando a linha de 0,0 m/s (variando de -0,31 m/s a +0,08 m/s) com mediana negativa em torno de -0,13 m/s.
+
+##  Principais Conclusões
+* **Qualidade dos Dados:** A base analisada cobriu os 12 meses de 2014 em 37 níveis de pressão, apresentando alta integridade após o tratamento e ponderação espacial pelo cosseno da latitude.
+* 
+* **Comportamento Sazonal e Vertical:** O perfil vertical evidencia forte oposição sazonal na alta atmosfera (10 hPa a 1 hPa), onde o Verão atinge os maiores valores positivos de velocidade meridional (acima de +1,7 m/s) e o Inverno registra as maiores intensidades negativas (próximas de -1,5 m/s). Na baixa troposfera (850 hPa), o Inverno predomina com valores positivos (mediana em torno de +0,09 m/s), enquanto o Verão apresenta os valores mais negativos (mediana próxima de -0,48 m/s).
+* 
+* **Resultados Estatísticos:** *
+* Na comparação pareada entre os níveis de 850 hPa (média de -0,178 m/s) e 500 hPa (média de -0,208 m/s) ao longo dos 12 meses, os dados atenderam à normalidade (Shapiro-Wilk p = 0,6033), e tanto o teste t pareado (t = 0,3397; p = 0,7405) quanto o teste de Wilcoxon (p = 0,6221) confirmaram que não há diferença estatisticamente significativa entre as médias anuais desses dois níveis.
+---
+
+## 🛠️ Ferramentas Utilizadas
+* **Python** (`xarray`, `NumPy`, `Pandas`, `SciPy`, `Matplotlib`, `Seaborn` e `Cartopy`)
+* **Google Colab** & **GitHub**
 """
 
 import os
