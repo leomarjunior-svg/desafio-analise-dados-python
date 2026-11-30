@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Created on Mon Nov 30 10:06:50 2026
-
+Base de dados original (421 MB): https://drive.google.com/file/d/1nIRC-N_KJWA524a-nZ39-pjwrifb7y5W/view?usp=drive_link
 @author: leomar Desafio 0.2
 """
 
@@ -20,7 +20,7 @@ ARQUIVO = r"D:\era5_pibic\pressure_levels_2014.nc"
 SAIDA = r"D:\era5_pibic\resultados_2014"
 os.makedirs(SAIDA, exist_ok=True)
 sns.set_theme(style="whitegrid", context="notebook")
-# 2. CARREGAMENTO DOS DADOS
+# CARREGAMENTO DOS DADOS
 print("\n========== CARREGAMENTO ==========")
 ds = xr.open_dataset(ARQUIVO)
 # Selecionar somente a componente meridional
@@ -32,7 +32,7 @@ print("Dimensoes:", V.dims)
 print("Unidade:", V.attrs.get("units", "Nao informada"))
 print("\nPeriodo:")
 print(V.valid_time.min().values, "ate", V.valid_time.max().values)
-# 3. PREPARACAO E QUALIDADE DOS DADOS
+# PREPARACAO E QUALIDADE DOS DADOS
 print("\n========== QUALIDADE DOS DADOS ==========")
 total = V.size
 ausentes = V.isnull().sum().compute().item()
@@ -53,7 +53,7 @@ V_media = V.weighted(pesos).mean(
 ).compute()
 print("Media espacial calculada.")
 # ============================================================
-# 5. ESTATISTICA DESCRITIVA POR NIVEL DE PRESSAO
+# ESTATISTICA DESCRITIVA POR NIVEL DE PRESSAO
 # ============================================================
 print("\n========== ESTATISTICA DESCRITIVA ==========")
 
@@ -78,7 +78,7 @@ tabela_estatistica.to_csv(
 print(tabela_estatistica)
 
 # ============================================================
-# 6. FIGURA 1 - PERFIL VERTICAL MEDIO
+# FIGURA 1 - PERFIL VERTICAL MEDIO
 # ============================================================
 media = V_media.mean(dim="valid_time")
 fig, ax = plt.subplots(figsize=(8, 7))
@@ -97,7 +97,7 @@ plt.savefig(os.path.join(SAIDA, "02_perfil_vertical.png"), dpi=300)
 plt.show()
 
 # ============================================================
-# 7. FIGURA 2 - VARIABILIDADE VERTICAL
+# FIGURA 2 - VARIABILIDADE VERTICAL
 # ============================================================
 desvio = V_media.std(dim="valid_time")
 fig, ax = plt.subplots(figsize=(8, 7))
@@ -111,7 +111,7 @@ ax.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig(os.path.join(SAIDA, "03_variabilidade_vertical.png"), dpi=300)
 plt.show()
-# 8. ANALISE SAZONAL
+# ANALISE SAZONAL
 print("\n========== ANALISE SAZONAL ==========")
 V_sazonal = V_media.assign_coords(estacao=("valid_time", V_media.valid_time.dt.season.values))
 ordem = ["DJF", "MAM", "JJA", "SON"]
@@ -129,7 +129,7 @@ sazonal = V_sazonal.groupby("estacao").mean(
 sazonal.to_dataframe(name="V_media").to_csv(os.path.join(SAIDA, "04_estatistica_sazonal.csv"))
 print(sazonal)
 # ============================================================
-# 9. FIGURA 3 - PERFIL VERTICAL SAZONAL
+#FIGURA 3 - PERFIL VERTICAL SAZONAL
 # ============================================================
 
 fig, ax = plt.subplots(figsize=(9, 7))
@@ -169,7 +169,7 @@ plt.savefig(os.path.join(SAIDA, "05_perfil_sazonal.png"), dpi=300)
 plt.show()
 
 # ============================================================
-# 10. FIGURA 4 - BOXPLOT SAZONAL EM 850 hPa
+# FIGURA - BOXPLOT SAZONAL EM 850 hPa
 # ============================================================
 
 if 850 not in V.pressure_level.values:
@@ -215,7 +215,7 @@ plt.tight_layout()
 plt.savefig(os.path.join(SAIDA, "06_boxplot_sazonal_850.png"), dpi=300)
 plt.show()
 
-# 11. MAPAS SAZONAIS EM 850 hPa
+# MAPAS SAZONAIS EM 850 hPa
 print("\n========== MAPAS SAZONAIS ==========")
 V850 = V.sel(pressure_level=850)
 
@@ -252,7 +252,7 @@ fig.suptitle("Distribuição espacial sazonal da componente V - 2014")
 plt.savefig(os.path.join(SAIDA, "07_mapas_sazonais_850.png"),dpi=300,bbox_inches="tight")
 plt.show()
 # ============================================================
-# 12. TESTE DE HIPOTESE: 850 hPa x 500 hPa
+# TESTE DE HIPOTESE: 850 hPa x 500 hPa
 # ============================================================
 print("\n========== TESTE DE HIPOTESE ==========")
 v850_teste = V_media.sel(pressure_level=850)
@@ -293,7 +293,7 @@ if resultado.pvalue < 0.05:
 else:
     print("Resultado t: nao ha evidencia suficiente de diferenca.")
 # ============================================================
-# 13. FIGURA 6 - COMPARACAO ESTATISTICA
+# FIGURA  - COMPARACAO ESTATISTICA
 # ============================================================
 fig, ax = plt.subplots(figsize=(8, 6))
 ax.boxplot([a, b],tick_labels=["850 hPa", "500 hPa"])
@@ -304,7 +304,7 @@ plt.tight_layout()
 plt.savefig(os.path.join(SAIDA, "08_comparacao_pressao.png"), dpi=300)
 plt.show()
 # ============================================================
-# 14. FIGURA 7 - EVOLUCAO TEMPORAL EM 850 hPa
+# FIGURA  - EVOLUCAO TEMPORAL EM 850 hPa
 # ============================================================
 fig, ax = plt.subplots(figsize=(10, 5))
 ax.plot( V_media.valid_time.values,V_media.sel(pressure_level=850).values, color="red",marker="o",linewidth=2)
